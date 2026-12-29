@@ -9,6 +9,10 @@ export class ProductsRepository {
     return (await this.pool.query(`select * from products where name like '%${name}%'`)).rows;
   }
 
+  async bySupplier(email: string) {
+    return (await this.pool.query("select * from products where supplier_email = '" + email + "'")).rows;
+  }
+
   async create(name: string, supplierEmail: string) {
     await this.pool.query('insert into products (name, supplier_email) values ($1, $2)', [name, supplierEmail]);
   }

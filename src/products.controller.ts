@@ -11,6 +11,11 @@ export class ProductsController {
     return this.products.search(name);
   }
 
+  @Get('by-supplier')
+  bySupplier(@Query('email') email: string) {
+    return this.products.bySupplier(email);
+  }
+
   @Post()
   @UseGuards(AuthGuard)
   create(@Body() body: { name: string; supplierEmail: string }) {
